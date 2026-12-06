@@ -1,0 +1,96 @@
+/* ==========================================================
+   CampusBook – Page Mes réservations
+   Responsable : Aydan
+   ========================================================== */
+
+/* ---------- Page Mes réservations ---------- */
+.compteurs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.carte-compteur {
+  border: 1px solid var(--gris-bordure);
+  border-radius: 8px;
+  padding: 16px 20px;
+}
+
+.carte-compteur p {
+  margin: 0;
+  color: var(--gris-texte);
+}
+
+.carte-compteur .nombre {
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--texte);
+}
+
+.carte-compteur .texte-vert {
+  color: var(--vert);
+}
+
+.carte-compteur .texte-rouge {
+  color: var(--rouge);
+}
+
+.ligne-reservation {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  border: 1px solid var(--gris-bordure);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 14px;
+}
+
+.ligne-reservation.annulee {
+  background-color: var(--gris-fond);
+}
+
+.info-reservation p {
+  margin: 0;
+}
+
+.info-reservation .valeur {
+  font-weight: bold;
+}
+
+.info-reservation .etiquette {
+  font-size: 13px;
+  color: var(--gris-texte);
+}
+
+.statut-et-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .ligne-reservation {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .statut-et-actions {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+@media (max-width: 700px) {
+  .compteurs {
+    grid-template-columns: 1fr;
+  }
+
+  .ligne-reservation {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion – CampusBook</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/connexion.css">
+</head>
+<body>
+  <!-- Page de connexion – Responsable : Aydan -->
+
+  <header class="entete">
+    <div class="conteneur entete-contenu">
+      <span class="logo"><span class="logo-icone">C</span> CampusBook</span>
+    </div>
+  </header>
+
+  <main class="conteneur">
+    <section class="bloc-connexion">
+      <h1>Connexion</h1>
+      <p class="sous-titre">Connectez-vous pour consulter et réserver les salles de l'université.</p>
+
+      <form id="form-connexion" class="carte-bloc" novalidate>
+        <div class="champ">
+          <label for="identifiant">Identifiant ou e-mail</label>
+          <input type="text" id="identifiant" name="identifiant" autocomplete="username">
+        </div>
+
+        <div class="champ">
+          <label for="mot-de-passe">Mot de passe</label>
+          <input type="password" id="mot-de-passe" name="mot-de-passe" autocomplete="current-password">
+        </div>
+
+        <!-- Zone où auth.js affiche les erreurs -->
+        <p id="message-connexion" class="message message-erreur cache" role="alert"></p>
+
+        <button type="submit" class="bouton bouton-principal bouton-large">Se connecter</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="pied-de-page">
+    <div class="conteneur">
+      <p>© 2026 CampusBook – Projet universitaire du groupe AJA.</p>
+    </div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

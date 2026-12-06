@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mes réservations – CampusBook</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mes-reservations.css">
+</head>
+<body>
+  <!-- Page Mes réservations – Responsable : Aydan -->
+
+  <!-- ===== En-tête et navigation (identique sur toutes les pages) ===== -->
+  <header class="entete">
+    <div class="conteneur entete-contenu">
+      <a href="index.html" class="logo"><span class="logo-icone">C</span> CampusBook</a>
+      <button type="button" id="bouton-menu" class="bouton-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+      <div id="menu" class="menu">
+        <nav class="navigation" aria-label="Navigation principale">
+          <a href="index.html" class="lien-nav">Accueil</a>
+          <a href="catalogue.html" class="lien-nav">Catalogue des salles</a>
+          <a href="reservation.html" class="lien-nav">Réserver une salle</a>
+          <a href="mes-reservations.html" class="lien-nav">Mes réservations</a>
+        </nav>
+        <div class="utilisateur">
+          <span id="nom-utilisateur" class="nom-utilisateur"></span>
+          <button type="button" id="bouton-deconnexion" class="bouton bouton-secondaire bouton-petit">Se déconnecter</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="conteneur">
+    <section class="titre-page">
+      <h1>Mes réservations</h1>
+      <p>Consultez et annulez vos réservations.</p>
+    </section>
+
+    <!-- ===== Compteurs (mis à jour par mes-reservations.js) ===== -->
+    <section class="compteurs" aria-label="Résumé de mes réservations">
+      <article class="carte-compteur">
+        <p class="nombre" id="nb-total">0</p>
+        <p>Réservations au total</p>
+      </article>
+      <article class="carte-compteur">
+        <p class="nombre texte-vert" id="nb-confirmees">0</p>
+        <p>Confirmées</p>
+      </article>
+      <article class="carte-compteur">
+        <p class="nombre texte-rouge" id="nb-annulees">0</p>
+        <p>Annulées</p>
+      </article>
+    </section>
+
+    <!-- ===== Liste : les lignes sont créées par mes-reservations.js ===== -->
+    <section aria-labelledby="titre-liste">
+      <h2 id="titre-liste" class="titre-bloc">Liste de mes réservations</h2>
+      <div id="liste-reservations"></div>
+      <div id="aucune-reservation" class="message-vide cache">
+        <p>Vous n'avez aucune réservation pour le moment.</p>
+        <a href="reservation.html" class="bouton bouton-principal">Réserver une salle</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Pied de page (identique sur toutes les pages) ===== -->
+  <footer class="pied-de-page">
+    <div class="conteneur">
+      <div class="pied-colonnes">
+        <section>
+          <h2>CampusBook</h2>
+          <p>La plateforme de réservation des salles d'étude et de travail de l'université.</p>
+          <p>Réservations possibles de 08:00 à 20:00.</p>
+        </section>
+        <nav aria-label="Liens du pied de page">
+          <h2>Navigation</h2>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="catalogue.html">Catalogue des salles</a></li>
+            <li><a href="reservation.html">Réserver une salle</a></li>
+            <li><a href="mes-reservations.html">Mes réservations</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="copyright">© 2026 CampusBook – Projet universitaire du groupe AJA.</p>
+    </div>
+  </footer>
+
+  <script src="js/salles.js"></script>
+  <script src="js/stockage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/mes-reservations.js"></script>
+</body>
+</html>

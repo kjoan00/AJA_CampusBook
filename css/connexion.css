@@ -1,0 +1,27 @@
+/* ==========================================================
+   CampusBook – Page de connexion
+   Responsable : Aydan
+   ========================================================== */
+
+/* ---------- Page de connexion ---------- */
+.bloc-connexion {
+  max-width: 440px;
+  margin: 40px auto 0;
+}
+
+.bloc-connexion h1 {
+  margin-bottom: 6px;
+}
+
+.sous-titre {
+  color: var(--gris-texte);
+  margin-top: 0;
+}
+
+.bloc-connexion .carte-bloc {
+  padding: 28px;
+}
+
+.bloc-connexion .bouton-large {
+  margin-top: 12px;
+}
