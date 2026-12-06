@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Réserver une salle – CampusBook</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/reservation.css">
+</head>
+<body>
+  <!-- Page Réserver une salle – Responsable : Joanna -->
+
+  <!-- ===== En-tête et navigation (identique sur toutes les pages) ===== -->
+  <header class="entete">
+    <div class="conteneur entete-contenu">
+      <a href="index.html" class="logo"><span class="logo-icone">C</span> CampusBook</a>
+      <button type="button" id="bouton-menu" class="bouton-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+      <div id="menu" class="menu">
+        <nav class="navigation" aria-label="Navigation principale">
+          <a href="index.html" class="lien-nav">Accueil</a>
+          <a href="catalogue.html" class="lien-nav">Catalogue des salles</a>
+          <a href="reservation.html" class="lien-nav">Réserver une salle</a>
+          <a href="mes-reservations.html" class="lien-nav">Mes réservations</a>
+        </nav>
+        <div class="utilisateur">
+          <span id="nom-utilisateur" class="nom-utilisateur"></span>
+          <button type="button" id="bouton-deconnexion" class="bouton bouton-secondaire bouton-petit">Se déconnecter</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="conteneur">
+    <section class="titre-page">
+      <h1>Réserver une salle</h1>
+      <p>Les réservations sont possibles entre 08:00 et 20:00, par tranches de 30 minutes, pour une durée de 30 minutes à 3 heures.</p>
+    </section>
+
+    <div class="mise-en-page-reservation">
+      <!-- ===== Formulaire ===== -->
+      <section class="carte-bloc" aria-labelledby="titre-formulaire">
+        <h2 id="titre-formulaire" class="titre-bloc">Nouvelle réservation</h2>
+        <form id="form-reservation" novalidate>
+          <div class="grille-champs deux-colonnes">
+            <div class="champ">
+              <label for="responsable">Nom du responsable</label>
+              <input type="text" id="responsable" placeholder="Ex. Marie Dupont">
+            </div>
+            <div class="champ">
+              <label for="salle">Salle</label>
+              <select id="salle">
+                <option value="">— Sélectionnez une salle —</option>
+                <!-- Les autres options sont ajoutées par reservations.js -->
+              </select>
+            </div>
+            <div class="champ">
+              <label for="date">Date</label>
+              <input type="date" id="date">
+            </div>
+            <div class="champ">
+              <label for="participants">Nombre de participants</label>
+              <input type="number" id="participants" min="1" placeholder="Ex. 4">
+            </div>
+            <div class="champ">
+              <label for="heure-debut">Heure de début</label>
+              <input type="time" id="heure-debut" min="08:00" max="20:00" step="1800">
+            </div>
+            <div class="champ">
+              <label for="heure-fin">Heure de fin</label>
+              <input type="time" id="heure-fin" min="08:00" max="20:00" step="1800">
+            </div>
+          </div>
+
+          <!-- Zone où reservations.js affiche les erreurs ou la confirmation -->
+          <div id="message-reservation" class="message cache" role="alert"></div>
+
+          <div class="actions">
+            <button type="submit" class="bouton bouton-principal">Confirmer la réservation</button>
+            <a href="catalogue.html" class="bouton bouton-secondaire">Parcourir les salles</a>
+          </div>
+        </form>
+      </section>
+
+      <!-- ===== Informations sur la salle choisie ===== -->
+      <aside class="carte-bloc" aria-labelledby="titre-infos-salle">
+        <h2 id="titre-infos-salle" class="titre-bloc">Salle sélectionnée</h2>
+        <div id="infos-salle">
+          <p class="message-vide">Veuillez sélectionner une salle pour afficher ses informations.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ===== Pied de page (identique sur toutes les pages) ===== -->
+  <footer class="pied-de-page">
+    <div class="conteneur">
+      <div class="pied-colonnes">
+        <section>
+          <h2>CampusBook</h2>
+          <p>La plateforme de réservation des salles d'étude et de travail de l'université.</p>
+          <p>Réservations possibles de 08:00 à 20:00.</p>
+        </section>
+        <nav aria-label="Liens du pied de page">
+          <h2>Navigation</h2>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="catalogue.html">Catalogue des salles</a></li>
+            <li><a href="reservation.html">Réserver une salle</a></li>
+            <li><a href="mes-reservations.html">Mes réservations</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="copyright">© 2026 CampusBook – Projet universitaire du groupe AJA.</p>
+    </div>
+  </footer>
+
+  <script src="js/salles.js"></script>
+  <script src="js/stockage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/reservations.js"></script>
+</body>
+</html>

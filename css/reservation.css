@@ -1,0 +1,28 @@
+/* ==========================================================
+   CampusBook – Page Réserver une salle
+   Responsable : Joanna
+   ========================================================== */
+
+/* ---------- Page de réservation ---------- */
+.mise-en-page-reservation {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+#infos-salle h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+#infos-salle p {
+  margin: 6px 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .mise-en-page-reservation {
+    grid-template-columns: 1fr;
+  }
+}

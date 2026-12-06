@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accueil – CampusBook</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/catalogue.css">
+  <link rel="stylesheet" href="css/accueil.css">
+</head>
+<body>
+  <!-- Page d'accueil – Responsable : Joanna -->
+
+  <!-- ===== En-tête et navigation (identique sur toutes les pages) ===== -->
+  <header class="entete">
+    <div class="conteneur entete-contenu">
+      <a href="index.html" class="logo"><span class="logo-icone">C</span> CampusBook</a>
+      <button type="button" id="bouton-menu" class="bouton-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+      <div id="menu" class="menu">
+        <nav class="navigation" aria-label="Navigation principale">
+          <a href="index.html" class="lien-nav">Accueil</a>
+          <a href="catalogue.html" class="lien-nav">Catalogue des salles</a>
+          <a href="reservation.html" class="lien-nav">Réserver une salle</a>
+          <a href="mes-reservations.html" class="lien-nav">Mes réservations</a>
+        </nav>
+        <div class="utilisateur">
+          <span id="nom-utilisateur" class="nom-utilisateur"></span>
+          <button type="button" id="bouton-deconnexion" class="bouton bouton-secondaire bouton-petit">Se déconnecter</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Bandeau de bienvenue ===== -->
+    <section class="bandeau">
+      <div class="conteneur">
+        <p class="etiquette-bandeau">Plateforme universitaire</p>
+        <h1 id="titre-bienvenue">Bienvenue sur CampusBook</h1>
+        <p>Trouvez et réservez une salle d'étude adaptée à vos besoins. Consultez les équipements et gérez toutes vos réservations au même endroit.</p>
+        <div class="actions">
+          <a href="catalogue.html" class="bouton bouton-principal">Voir le catalogue</a>
+          <a href="mes-reservations.html" class="bouton bouton-secondaire">Mes réservations</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur">
+      <!-- ===== Vue d'ensemble : chiffres calculés par accueil.js ===== -->
+      <section class="section-accueil" aria-labelledby="titre-ensemble">
+        <div class="entete-section">
+          <h2 id="titre-ensemble">Vue d'ensemble</h2>
+        </div>
+        <div class="grille-compteurs">
+          <article class="compteur-accueil">
+            <p class="nombre" id="nb-salles">0</p>
+            <p>Salles au total</p>
+          </article>
+          <article class="compteur-accueil">
+            <p class="nombre texte-vert" id="nb-salles-en-service">0</p>
+            <p>Salles disponibles</p>
+          </article>
+          <article class="compteur-accueil">
+            <p class="nombre texte-bleu" id="nb-a-venir">0</p>
+            <p>Réservations à venir</p>
+          </article>
+          <article class="compteur-accueil">
+            <p class="nombre texte-rouge" id="nb-annulees-accueil">0</p>
+            <p>Réservations annulées</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== Salles recommandées : cartes créées par accueil.js ===== -->
+      <section class="section-accueil" aria-labelledby="titre-recommandees">
+        <div class="entete-section">
+          <h2 id="titre-recommandees">Salles recommandées</h2>
+          <a href="catalogue.html">Tout le catalogue →</a>
+        </div>
+        <div id="salles-recommandees" class="grille-salles"></div>
+      </section>
+
+      <!-- ===== Prochaines réservations : créées par accueil.js ===== -->
+      <section class="section-accueil" aria-labelledby="titre-prochaines">
+        <div class="entete-section">
+          <h2 id="titre-prochaines">Prochaines réservations</h2>
+          <a href="mes-reservations.html">Toutes mes réservations →</a>
+        </div>
+        <div id="prochaines-reservations"></div>
+        <div id="aucune-prochaine" class="message-vide cache">
+          <p>Aucune réservation à venir pour le moment.</p>
+          <a href="reservation.html" class="bouton bouton-principal">Réserver une salle</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== Pied de page (identique sur toutes les pages) ===== -->
+  <footer class="pied-de-page">
+    <div class="conteneur">
+      <div class="pied-colonnes">
+        <section>
+          <h2>CampusBook</h2>
+          <p>La plateforme de réservation des salles d'étude et de travail de l'université.</p>
+          <p>Réservations possibles de 08:00 à 20:00.</p>
+        </section>
+        <nav aria-label="Liens du pied de page">
+          <h2>Navigation</h2>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="catalogue.html">Catalogue des salles</a></li>
+            <li><a href="reservation.html">Réserver une salle</a></li>
+            <li><a href="mes-reservations.html">Mes réservations</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="copyright">© 2026 CampusBook – Projet universitaire du groupe AJA.</p>
+    </div>
+  </footer>
+
+  <script src="js/salles.js"></script>
+  <script src="js/stockage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/catalogue.js"></script>
+  <script src="js/accueil.js"></script>
+</body>
+</html>

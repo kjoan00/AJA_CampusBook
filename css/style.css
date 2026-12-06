@@ -1,0 +1,452 @@
+/* ==========================================================
+   CampusBook – Styles communs à toutes les pages
+   Responsable : Joanna
+   Couleurs, en-tête, boutons, formulaires, messages, badges, pied de page.
+   Chaque page a ensuite son propre fichier CSS.
+   Les couleurs reprennent nos maquettes du TD01.
+   ========================================================== */
+
+/* ---------- Couleurs utilisées partout ---------- */
+:root {
+  --bleu-marine: #14284b;
+  --bleu-marine-fonce: #0d1c36;
+  --bleu-clair: #e6edf8;
+  --bleu-lien: #2f6fd0;
+  --gris-fond: #f5f7fa;
+  --gris-bordure: #e2e6ee;
+  --gris-texte: #5b6475;
+  --texte: #1b2333;
+  --vert: #1d7a46;
+  --vert-clair: #e3f4ea;
+  --rouge: #c0392b;
+  --rouge-clair: #fdeaea;
+}
+
+/* ---------- Bases ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--texte);
+  background-color: #ffffff;
+  line-height: 1.5;
+  /* Pour que le pied de page reste en bas */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  padding-bottom: 40px;
+}
+
+h1, h2, h3 {
+  margin-top: 0;
+  color: var(--texte);
+}
+
+a {
+  color: var(--bleu-lien);
+}
+
+.conteneur {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Classe utilisée par le JavaScript pour cacher un élément */
+.cache {
+  display: none !important;
+}
+
+/* ---------- En-tête et navigation ---------- */
+.entete {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--gris-bordure);
+}
+
+.entete-contenu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--bleu-marine);
+  text-decoration: none;
+}
+
+.logo-icone {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  line-height: 32px;
+  text-align: center;
+  border-radius: 6px;
+  background-color: var(--bleu-marine);
+  color: #ffffff;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.navigation {
+  display: flex;
+  gap: 4px;
+}
+
+.lien-nav {
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.lien-nav:hover {
+  background-color: var(--gris-fond);
+}
+
+/* Lien de la page actuelle (classe ajoutée par navigation.js) */
+.lien-nav.actif {
+  background-color: var(--bleu-clair);
+  color: var(--bleu-marine);
+  font-weight: bold;
+}
+
+.utilisateur {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+/* Nom de la personne connectée (écrit par navigation.js) */
+.nom-utilisateur {
+  font-weight: bold;
+  color: var(--bleu-marine);
+}
+
+/* Le bouton "Menu" n'apparaît que sur téléphone */
+.bouton-menu {
+  display: none;
+  padding: 8px 14px;
+  border: 1px solid var(--gris-bordure);
+  border-radius: 6px;
+  background-color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* ---------- Titres de page ---------- */
+.titre-page {
+  padding: 32px 0 16px;
+}
+
+.titre-page h1 {
+  font-size: 32px;
+  margin-bottom: 6px;
+}
+
+.titre-page p {
+  margin: 0;
+  color: var(--gris-texte);
+}
+
+.titre-bloc {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+/* ---------- Blocs blancs avec bordure ---------- */
+.carte-bloc {
+  background-color: #ffffff;
+  border: 1px solid var(--gris-bordure);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+/* ---------- Formulaires ---------- */
+.grille-champs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.grille-champs.deux-colonnes {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.champ label {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--gris-bordure);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 15px;
+  background-color: #ffffff;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--bleu-lien);
+  outline-offset: 1px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* ---------- Boutons ---------- */
+.bouton {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bouton-principal {
+  background-color: var(--bleu-marine);
+  color: #ffffff;
+}
+
+.bouton-principal:hover {
+  background-color: var(--bleu-marine-fonce);
+}
+
+.bouton-secondaire {
+  background-color: #ffffff;
+  color: var(--texte);
+  border-color: var(--gris-bordure);
+}
+
+.bouton-secondaire:hover {
+  background-color: var(--gris-fond);
+}
+
+.bouton-danger {
+  background-color: var(--rouge);
+  color: #ffffff;
+}
+
+.bouton-danger:hover {
+  background-color: #a5281c;
+}
+
+/* Bouton grisé (salle indisponible) */
+.bouton:disabled {
+  background-color: #a9b1bf;
+  color: #ffffff;
+  cursor: not-allowed;
+}
+
+.bouton-petit {
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+.bouton-large {
+  width: 100%;
+}
+
+/* ---------- Messages (erreur / succès) ---------- */
+.message {
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin: 16px 0 0;
+}
+
+.message ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+
+.message-erreur {
+  background-color: var(--rouge-clair);
+  color: var(--rouge);
+  border: 1px solid #f3c2bd;
+}
+
+.message-succes {
+  background-color: var(--vert-clair);
+  color: var(--vert);
+  border: 1px solid #b9e2c8;
+}
+
+.message-vide {
+  text-align: center;
+  color: var(--gris-texte);
+  padding: 20px;
+}
+
+/* ---------- Badges de statut ---------- */
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+.badge-vert {
+  background-color: var(--vert-clair);
+  color: var(--vert);
+}
+
+.badge-rouge {
+  background-color: var(--rouge-clair);
+  color: var(--rouge);
+}
+
+/* ---------- Pied de page ---------- */
+.pied-de-page {
+  background-color: var(--gris-fond);
+  border-top: 1px solid var(--gris-bordure);
+  padding: 28px 0 16px;
+  font-size: 14px;
+  color: var(--gris-texte);
+}
+
+.pied-colonnes {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+.pied-de-page h2 {
+  font-size: 14px;
+  text-transform: uppercase;
+  color: var(--gris-texte);
+  margin-bottom: 8px;
+}
+
+.pied-de-page p {
+  margin: 4px 0;
+}
+
+.pied-de-page ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pied-de-page li {
+  margin-bottom: 6px;
+}
+
+.pied-de-page a {
+  color: var(--gris-texte);
+  text-decoration: none;
+}
+
+.pied-de-page a:hover {
+  color: var(--bleu-marine);
+  text-decoration: underline;
+}
+
+.copyright {
+  border-top: 1px solid var(--gris-bordure);
+  margin-top: 20px;
+  padding-top: 12px;
+}
+
+/* ==========================================================
+   Responsive : tablettes
+   ========================================================== */
+@media (max-width: 900px) {
+  .grille-champs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ==========================================================
+   Responsive : téléphones
+   ========================================================== */
+@media (max-width: 700px) {
+  /* Le menu est caché, le bouton "Menu" permet de l'ouvrir */
+  .bouton-menu {
+    display: block;
+  }
+
+  .menu {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  /* Classe ajoutée par navigation.js quand on clique sur "Menu" */
+  .menu.ouvert {
+    display: flex;
+  }
+
+  .navigation {
+    flex-direction: column;
+  }
+
+  .utilisateur {
+    justify-content: space-between;
+    border-top: 1px solid var(--gris-bordure);
+    padding-top: 12px;
+  }
+
+  .titre-page h1 {
+    font-size: 26px;
+  }
+
+  .grille-champs,
+  .grille-champs.deux-colonnes,
+  .pied-colonnes {
+    grid-template-columns: 1fr;
+  }
+
+  .actions .bouton {
+    width: 100%;
+  }
+}

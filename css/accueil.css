@@ -1,0 +1,143 @@
+/* ==========================================================
+   CampusBook – Page d'accueil
+   Responsable : Joanna
+   Les cartes des salles recommandées utilisent catalogue.css.
+   ========================================================== */
+
+/* ---------- Bandeau de bienvenue ---------- */
+.bandeau {
+  background-color: var(--bleu-clair);
+  padding: 56px 0;
+  text-align: center;
+}
+
+.etiquette-bandeau {
+  display: inline-block;
+  background-color: #ffffff;
+  color: var(--bleu-marine);
+  font-size: 13px;
+  font-weight: bold;
+  padding: 5px 14px;
+  border-radius: 14px;
+  margin: 0 0 16px;
+}
+
+.bandeau h1 {
+  font-size: 36px;
+  margin-bottom: 14px;
+}
+
+.bandeau p {
+  max-width: 620px;
+  margin: 0 auto;
+  color: var(--gris-texte);
+  font-size: 17px;
+}
+
+.bandeau .actions {
+  justify-content: center;
+  margin-top: 24px;
+}
+
+/* ---------- Titre de section avec un lien à droite ---------- */
+.section-accueil {
+  margin-top: 40px;
+}
+
+.entete-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.entete-section h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.entete-section a {
+  text-decoration: none;
+}
+
+/* ---------- Vue d'ensemble : les 4 compteurs ---------- */
+.grille-compteurs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.compteur-accueil {
+  border: 1px solid var(--gris-bordure);
+  border-radius: 8px;
+  padding: 16px 20px;
+}
+
+.compteur-accueil p {
+  margin: 0;
+  color: var(--gris-texte);
+}
+
+.compteur-accueil .nombre {
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--texte);
+}
+
+.compteur-accueil .texte-vert {
+  color: var(--vert);
+}
+
+.compteur-accueil .texte-bleu {
+  color: var(--bleu-lien);
+}
+
+.compteur-accueil .texte-rouge {
+  color: var(--rouge);
+}
+
+/* ---------- Prochaines réservations ---------- */
+.prochaine-reservation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  border: 1px solid var(--gris-bordure);
+  border-left: 4px solid var(--bleu-marine);
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-bottom: 10px;
+}
+
+.prochaine-reservation p {
+  margin: 0;
+}
+
+.prochaine-reservation .details {
+  color: var(--gris-texte);
+  font-size: 14px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .grille-compteurs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .bandeau {
+    padding: 36px 0;
+  }
+
+  .bandeau h1 {
+    font-size: 28px;
+  }
+
+  .grille-compteurs {
+    grid-template-columns: 1fr;
+  }
+}
