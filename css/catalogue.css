@@ -1,0 +1,128 @@
+/* ==========================================================
+   CampusBook – Page Catalogue (et cartes des salles)
+   Responsable : Amel
+   Les cartes sont aussi utilisées sur la page d'accueil.
+   ========================================================== */
+
+/* ---------- Filtres : cases des équipements ---------- */
+.equipements {
+  border: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.equipements legend {
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.case {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--gris-bordure);
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.case:hover {
+  background-color: var(--gris-fond);
+}
+
+/* ---------- Catalogue : cartes des salles ---------- */
+.compteur {
+  color: var(--gris-texte);
+  margin: 10px 0 16px;
+}
+
+.grille-salles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.carte-salle {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--gris-bordure);
+  border-radius: 8px;
+  padding: 18px;
+  background-color: #ffffff;
+}
+
+.carte-salle:hover {
+  border-color: #c3cde0;
+}
+
+.carte-haut {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.code-salle {
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--gris-texte);
+  text-transform: uppercase;
+}
+
+.carte-salle h3 {
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+
+.description {
+  color: var(--gris-texte);
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+
+.infos-salle {
+  font-size: 14px;
+  color: var(--gris-texte);
+  margin: 0 0 10px;
+}
+
+.liste-tags {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  background-color: var(--bleu-clair);
+  color: var(--bleu-marine);
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+/* Le bouton "Réserver" reste en bas de la carte */
+.carte-salle .bouton {
+  margin-top: auto;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .grille-salles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .grille-salles {
+    grid-template-columns: 1fr;
+  }
+}

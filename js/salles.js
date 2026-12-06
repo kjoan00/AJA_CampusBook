@@ -103,3 +103,13 @@ const salles = [
 ];
 
 const listeEquipements = ["Tableau blanc", "Vidéoprojecteur", "Écran", "Ordinateurs", "Visioconférence"];
+// Retrouve une salle à partir de son identifiant (ex. "B201").
+// Renvoie l'objet salle, ou null si aucune salle n'a cet identifiant.
+function trouverSalleParId(id) {
+  for (const salle of salles) {
+    if (salle.id === id) {
+      return salle;
+    }
+  }
+  return null;
+}

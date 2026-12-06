@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalogue des salles – CampusBook</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/catalogue.css">
+</head>
+<body>
+  <!-- Page Catalogue des salles – Responsable : Amel -->
+
+  <!-- ===== En-tête et navigation (identique sur toutes les pages) ===== -->
+  <header class="entete">
+    <div class="conteneur entete-contenu">
+      <a href="index.html" class="logo"><span class="logo-icone">C</span> CampusBook</a>
+      <button type="button" id="bouton-menu" class="bouton-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+      <div id="menu" class="menu">
+        <nav class="navigation" aria-label="Navigation principale">
+          <a href="index.html" class="lien-nav">Accueil</a>
+          <a href="catalogue.html" class="lien-nav">Catalogue des salles</a>
+          <a href="reservation.html" class="lien-nav">Réserver une salle</a>
+          <a href="mes-reservations.html" class="lien-nav">Mes réservations</a>
+        </nav>
+        <div class="utilisateur">
+          <span id="nom-utilisateur" class="nom-utilisateur"></span>
+          <button type="button" id="bouton-deconnexion" class="bouton bouton-secondaire bouton-petit">Se déconnecter</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="conteneur">
+    <section class="titre-page">
+      <h1>Catalogue des salles</h1>
+      <p>Parcourez les salles et filtrez selon vos besoins.</p>
+    </section>
+
+    <!-- ===== Filtres ===== -->
+    <section class="carte-bloc" aria-labelledby="titre-filtres">
+      <h2 id="titre-filtres" class="titre-bloc">Filtres</h2>
+      <form id="form-filtres" novalidate>
+        <div class="grille-champs">
+          <div class="champ">
+            <label for="filtre-capacite">Capacité minimale</label>
+            <input type="number" id="filtre-capacite" min="1" placeholder="Ex. 6">
+          </div>
+          <div class="champ">
+            <label for="filtre-date">Date de réservation</label>
+            <input type="date" id="filtre-date">
+          </div>
+          <div class="champ">
+            <label for="filtre-debut">Heure de début</label>
+            <input type="time" id="filtre-debut" min="08:00" max="20:00" step="1800">
+          </div>
+          <div class="champ">
+            <label for="filtre-fin">Heure de fin</label>
+            <input type="time" id="filtre-fin" min="08:00" max="20:00" step="1800">
+          </div>
+        </div>
+
+        <fieldset class="equipements">
+          <legend>Équipement requis</legend>
+          <label class="case"><input type="checkbox" name="equipement" value="Tableau blanc"> Tableau blanc</label>
+          <label class="case"><input type="checkbox" name="equipement" value="Vidéoprojecteur"> Vidéoprojecteur</label>
+          <label class="case"><input type="checkbox" name="equipement" value="Écran"> Écran</label>
+          <label class="case"><input type="checkbox" name="equipement" value="Ordinateurs"> Ordinateurs</label>
+          <label class="case"><input type="checkbox" name="equipement" value="Visioconférence"> Visioconférence</label>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" id="bouton-rechercher" class="bouton bouton-principal">Rechercher</button>
+          <button type="button" id="bouton-reinitialiser" class="bouton bouton-secondaire">Réinitialiser</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== Résultats : les cartes sont créées par catalogue.js ===== -->
+    <section aria-labelledby="compteur-salles">
+      <p id="compteur-salles" class="compteur"></p>
+      <div id="liste-salles" class="grille-salles"></div>
+      <p id="aucune-salle" class="message-vide cache">Aucune salle ne correspond à vos critères. Essayez de modifier les filtres.</p>
+    </section>
+  </main>
+
+  <!-- ===== Pied de page (identique sur toutes les pages) ===== -->
+  <footer class="pied-de-page">
+    <div class="conteneur">
+      <div class="pied-colonnes">
+        <section>
+          <h2>CampusBook</h2>
+          <p>La plateforme de réservation des salles d'étude et de travail de l'université.</p>
+          <p>Réservations possibles de 08:00 à 20:00.</p>
+        </section>
+        <nav aria-label="Liens du pied de page">
+          <h2>Navigation</h2>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="catalogue.html">Catalogue des salles</a></li>
+            <li><a href="reservation.html">Réserver une salle</a></li>
+            <li><a href="mes-reservations.html">Mes réservations</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="copyright">© 2026 CampusBook – Projet universitaire du groupe AJA.</p>
+    </div>
+  </footer>
+
+  <!-- Ordre important : les données et les fonctions communes d'abord, le script de la page à la fin -->
+  <script src="js/salles.js"></script>
+  <script src="js/stockage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/catalogue.js"></script>
+  <script src="js/filtres.js"></script>
+</body>
+</html>
