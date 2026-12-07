@@ -1,9 +1,3 @@
-/* ==========================================================
-   CampusBook – Page d'accueil
-   Responsable : Joanna
-   Les cartes des salles recommandées utilisent catalogue.css.
-   ========================================================== */
-
 /* ---------- Bandeau de bienvenue ---------- */
 .bandeau {
   background-color: var(--bleu-clair);

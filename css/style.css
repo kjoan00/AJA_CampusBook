@@ -1,11 +1,3 @@
-/* ==========================================================
-   CampusBook – Styles communs à toutes les pages
-   Responsable : Joanna
-   Couleurs, en-tête, boutons, formulaires, messages, badges, pied de page.
-   Chaque page a ensuite son propre fichier CSS.
-   Les couleurs reprennent nos maquettes du TD01.
-   ========================================================== */
-
 /* ---------- Couleurs utilisées partout ---------- */
 :root {
   --bleu-marine: #14284b;
@@ -60,7 +52,6 @@ a {
   padding: 0 20px;
 }
 
-/* Classe utilisée par le JavaScript pour cacher un élément */
 .cache {
   display: none !important;
 }

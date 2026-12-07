@@ -1,16 +1,7 @@
-// ==========================================================
-// accueil.js – Page d'accueil
-// Responsable : Joanna
-// Utilise : salles (salles.js), creerCarteSalle() (catalogue.js)
-//           chargerReservations(), formaterDate() (stockage.js)
-//           lireUtilisateurConnecte() (auth.js)
-// ==========================================================
-
 const zoneRecommandees = document.querySelector("#salles-recommandees");
 const zoneProchaines = document.querySelector("#prochaines-reservations");
 const zoneAucuneProchaine = document.querySelector("#aucune-prochaine");
 
-// Renvoie la date du jour au format "2026-12-02" (même format que nos réservations)
 function dateAujourdhui() {
   const jour = new Date();
   let mois = String(jour.getMonth() + 1);
@@ -24,7 +15,6 @@ function dateAujourdhui() {
   return jour.getFullYear() + "-" + mois + "-" + numeroJour;
 }
 
-// Renvoie les réservations de la personne connectée
 function mesReservations() {
   const utilisateur = lireUtilisateurConnecte();
   const resultat = [];
@@ -39,7 +29,6 @@ function mesReservations() {
   return resultat;
 }
 
-// Renvoie les réservations confirmées d'aujourd'hui ou plus tard, de la plus proche à la plus lointaine
 function reservationsAVenir() {
   const aujourdhui = dateAujourdhui();
   const aVenir = [];
@@ -54,7 +43,6 @@ function reservationsAVenir() {
   return aVenir;
 }
 
-// Remplit les 4 chiffres de la "Vue d'ensemble"
 function afficherVueEnsemble() {
   let nbEnService = 0;
   for (const salle of salles) {
@@ -76,9 +64,7 @@ function afficherVueEnsemble() {
   document.querySelector("#nb-annulees-accueil").textContent = nbAnnulees;
 }
 
-// Affiche les 3 salles disponibles qui ont le plus de places
 function afficherSallesRecommandees() {
-  // On copie le tableau avec slice() pour ne pas changer l'ordre du vrai tableau "salles"
   const copie = salles.slice();
   copie.sort(function (a, b) {
     return b.capacite - a.capacite; // de la plus grande à la plus petite
@@ -93,17 +79,14 @@ function afficherSallesRecommandees() {
   }
 }
 
-// Affiche les 3 prochaines réservations de la personne connectée
 function afficherProchainesReservations() {
   const aVenir = reservationsAVenir();
 
-  // Aucune réservation à venir : on montre le message prévu dans le HTML
   if (aVenir.length === 0) {
     zoneAucuneProchaine.classList.remove("cache");
     return;
   }
 
-  // On affiche au maximum 3 réservations
   for (let i = 0; i < aVenir.length && i < 3; i++) {
     const reservation = aVenir[i];
     const salle = trouverSalleParId(reservation.salleId);
@@ -131,7 +114,6 @@ function afficherProchainesReservations() {
   }
 }
 
-// ---------- Au chargement de la page ----------
 afficherVueEnsemble();
 afficherSallesRecommandees();
 afficherProchainesReservations();
