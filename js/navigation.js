@@ -1,18 +1,8 @@
-// ==========================================================
-// reservations.js – Formulaire de réservation, vérifications et conflits
-// Responsable : Joanna
-// Utilise : salles, trouverSalleParId() (salles.js)
-//           chargerReservations(), ajouterReservation(), genererIdentifiant(), formaterDate() (stockage.js)
-//           lireUtilisateurConnecte() (auth.js)
-// ==========================================================
-
-// Règles de réservation (en minutes depuis minuit)
 const HEURE_OUVERTURE = 8 * 60;   // 08:00 = 480 minutes
 const HEURE_FERMETURE = 20 * 60;  // 20:00 = 1200 minutes
 const DUREE_MINIMALE = 30;        // 30 minutes
 const DUREE_MAXIMALE = 3 * 60;    // 3 heures = 180 minutes
 
-// Éléments du formulaire
 const formReservation = document.querySelector("#form-reservation");
 const champResponsable = document.querySelector("#responsable");
 const champSalle = document.querySelector("#salle");
@@ -23,15 +13,11 @@ const champHeureFin = document.querySelector("#heure-fin");
 const zoneMessageReservation = document.querySelector("#message-reservation");
 const zoneInfosSalle = document.querySelector("#infos-salle");
 
-// ---------- Petites fonctions utiles ----------
-
-// Convertit une heure "10:30" en minutes : 10 × 60 + 30 = 630
 function enMinutes(heure) {
   const morceaux = heure.split(":");
   return Number(morceaux[0]) * 60 + Number(morceaux[1]);
 }
 
-// Ajoute un 0 devant les nombres à un chiffre : 5 -> "05"
 function deuxChiffres(nombre) {
   if (nombre < 10) {
     return "0" + nombre;
@@ -39,21 +25,16 @@ function deuxChiffres(nombre) {
   return String(nombre);
 }
 
-// Renvoie la date du jour au même format que le champ date : "2026-12-01"
 function dateDuJour() {
   const aujourdhui = new Date();
   return aujourdhui.getFullYear() + "-" + deuxChiffres(aujourdhui.getMonth() + 1) + "-" + deuxChiffres(aujourdhui.getDate());
 }
 
-// Renvoie l'heure actuelle en minutes (ex. 16:25 -> 985)
 function minutesMaintenant() {
   const maintenant = new Date();
   return maintenant.getHours() * 60 + maintenant.getMinutes();
 }
 
-// ---------- Préparation du formulaire ----------
-
-// Ajoute une option dans la liste déroulante pour chaque salle
 function remplirListeSalles() {
   for (const salle of salles) {
     const option = document.createElement("option");
@@ -66,7 +47,6 @@ function remplirListeSalles() {
   }
 }
 
-// Si on arrive depuis le catalogue (ex. reservation.html?salle=B201), on choisit la salle
 function preselectionnerSalle() {
   const parametres = new URLSearchParams(window.location.search);
   const idSalle = parametres.get("salle");
@@ -75,7 +55,6 @@ function preselectionnerSalle() {
   }
 }
 
-// Met le nom de la personne connectée dans "Nom du responsable"
 function preremplirResponsable() {
   const utilisateur = lireUtilisateurConnecte();
   if (utilisateur !== null) {
@@ -83,7 +62,6 @@ function preremplirResponsable() {
   }
 }
 
-// Remplit l'encadré "Salle sélectionnée" à droite du formulaire
 function afficherInfosSalle() {
   zoneInfosSalle.textContent = "";
   const salle = trouverSalleParId(champSalle.value);
@@ -129,47 +107,36 @@ function afficherInfosSalle() {
   zoneInfosSalle.appendChild(horaires);
 }
 
-// ---------- Vérifications ----------
-
-// Vérifie la réservation. Renvoie un tableau de messages d'erreur.
-// Si le tableau est vide, la réservation est correcte.
 function validerReservation(reservation, salle) {
   const erreurs = [];
 
-  // 1) Tous les champs doivent être remplis
   if (reservation.responsable === "" || reservation.salleId === "" || reservation.date === ""
       || reservation.heureDebut === "" || reservation.heureFin === "" || champParticipants.value === "") {
     erreurs.push("Veuillez remplir tous les champs.");
-    return erreurs; // inutile de continuer, il manque des informations
+    return erreurs;
   }
 
-  // 2) La salle ne doit pas être indisponible
   if (!salle.enService) {
     erreurs.push("La salle " + salle.id + " est indisponible : elle ne peut pas être réservée.");
   }
 
-  // 3) Nombre de participants : un nombre entier, plus grand que 0, pas plus que la capacité
   if (!Number.isInteger(reservation.participants) || reservation.participants <= 0) {
     erreurs.push("Le nombre de participants doit être un nombre entier supérieur à 0.");
   } else if (reservation.participants > salle.capacite) {
     erreurs.push("Le nombre de participants ne peut pas dépasser la capacité de la salle (" + salle.capacite + ").");
   }
 
-  // 4) La date doit être aujourd'hui ou plus tard.
-  // Les dates "AAAA-MM-JJ" peuvent se comparer comme des textes.
   const aujourdhui = dateDuJour();
   if (reservation.date < aujourdhui) {
     erreurs.push("La date ne peut pas être dans le passé.");
   }
 
-  // 5) Les horaires
   const debut = enMinutes(reservation.heureDebut);
   const fin = enMinutes(reservation.heureFin);
 
   if (debut < HEURE_OUVERTURE || fin > HEURE_FERMETURE) {
     erreurs.push("Les réservations sont possibles seulement entre 08:00 et 20:00.");
   }
-  // % donne le reste de la division : 630 % 30 = 0, donc 10:30 est bien une tranche de 30 minutes
   if (debut % 30 !== 0 || fin % 30 !== 0) {
     erreurs.push("Les heures doivent se terminer par :00 ou :30.");
   }
@@ -179,7 +146,6 @@ function validerReservation(reservation, salle) {
     erreurs.push("La durée doit être comprise entre 30 minutes et 3 heures.");
   }
 
-  // Si c'est aujourd'hui, l'heure de début ne doit pas être déjà passée
   if (reservation.date === aujourdhui && debut <= minutesMaintenant()) {
     erreurs.push("L'heure de début est déjà passée pour aujourd'hui.");
   }
@@ -187,8 +153,6 @@ function validerReservation(reservation, salle) {
   return erreurs;
 }
 
-// Cherche une réservation qui chevauche la nouvelle.
-// Renvoie la réservation en conflit, ou null s'il n'y a pas de conflit.
 function trouverConflit(nouvelle) {
   const reservations = chargerReservations();
   const nouveauDebut = enMinutes(nouvelle.heureDebut);
@@ -198,10 +162,6 @@ function trouverConflit(nouvelle) {
     const memeSalle = existante.salleId === nouvelle.salleId;
     const memeDate = existante.date === nouvelle.date;
     const pasAnnulee = existante.statut !== "annulee";
-
-    // Règle du chevauchement :
-    // l'existante commence avant la fin de la nouvelle ET finit après le début de la nouvelle.
-    // On utilise < et > (pas <= ni >=) : deux réservations qui se suivent sont donc acceptées.
     const chevauche = enMinutes(existante.heureDebut) < nouvelleFin
                    && enMinutes(existante.heureFin) > nouveauDebut;
 
@@ -212,10 +172,6 @@ function trouverConflit(nouvelle) {
   return null;
 }
 
-// ---------- Messages ----------
-
-// Affiche un message dans la zone sous le formulaire.
-// type = "erreur" ou "succes" ; lignes = tableau de phrases à afficher en liste
 function afficherMessage(type, titre, lignes) {
   zoneMessageReservation.textContent = "";
   zoneMessageReservation.classList.remove("cache", "message-erreur", "message-succes");
@@ -238,16 +194,12 @@ function cacherMessage() {
   zoneMessageReservation.classList.add("cache");
 }
 
-// ---------- Envoi du formulaire ----------
-
 function soumettreFormulaire(event) {
-  // Empêche le rechargement de la page
   event.preventDefault();
 
-  // On lit le formulaire et on prépare l'objet réservation
   const utilisateur = lireUtilisateurConnecte();
   if (utilisateur === null) {
-    return; // personne n'est connecté (auth.js renvoie déjà vers la page de connexion)
+    return; 
   }
 
   const nouvelle = {
@@ -259,19 +211,17 @@ function soumettreFormulaire(event) {
     heureFin: champHeureFin.value,
     participants: Number(champParticipants.value),
     statut: "confirmee",
-    utilisateur: utilisateur.identifiant // pour savoir qui a fait la réservation
+    utilisateur: utilisateur.identifiant 
   };
 
   const salle = trouverSalleParId(nouvelle.salleId);
 
-  // Étape 1 : vérifications des champs et des règles
   const erreurs = validerReservation(nouvelle, salle);
   if (erreurs.length > 0) {
     afficherMessage("erreur", "La réservation est refusée :", erreurs);
     return;
   }
 
-  // Étape 2 : vérification des conflits avec les réservations déjà enregistrées
   const conflit = trouverConflit(nouvelle);
   if (conflit !== null) {
     afficherMessage("erreur", "Conflit de réservation :", [
@@ -282,7 +232,6 @@ function soumettreFormulaire(event) {
     return;
   }
 
-  // Étape 3 : tout est bon, on enregistre
   ajouterReservation(nouvelle);
   afficherMessage("succes", "Réservation confirmée !", [
     salle.nom + " le " + formaterDate(nouvelle.date) + " de " + nouvelle.heureDebut + " à " + nouvelle.heureFin
@@ -290,23 +239,19 @@ function soumettreFormulaire(event) {
     "Numéro de réservation : " + nouvelle.id + ". Vous la retrouvez dans « Mes réservations »."
   ]);
 
-  // On vide la date, les heures et les participants (on garde le nom et la salle)
   champDate.value = "";
   champHeureDebut.value = "";
   champHeureFin.value = "";
   champParticipants.value = "";
 }
 
-// ---------- Événements ----------
 champSalle.addEventListener("change", afficherInfosSalle);
 formReservation.addEventListener("submit", soumettreFormulaire);
 
-// Quand on modifie un champ, on cache l'ancien message (erreur ou confirmation)
 formReservation.addEventListener("input", cacherMessage);
 
-// ---------- Au chargement de la page ----------
 remplirListeSalles();
 preselectionnerSalle();
 preremplirResponsable();
 afficherInfosSalle();
-champDate.min = dateDuJour(); // le calendrier ne propose pas les jours passés
+champDate.min = dateDuJour();

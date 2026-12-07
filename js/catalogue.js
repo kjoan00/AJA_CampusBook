@@ -1,23 +1,11 @@
-// ==========================================================
-// catalogue.js – Affichage des cartes des salles
-// Responsable : Amel
-// Utilise : le tableau "salles" (salles.js)
-// Utilisé par : filtres.js (qui appelle afficherSalles avec la liste filtrée)
-//               accueil.js (qui réutilise creerCarteSalle pour les salles recommandées)
-// ==========================================================
-
-// Éléments de la page dont on a besoin
 const zoneSalles = document.querySelector("#liste-salles");
 const zoneCompteur = document.querySelector("#compteur-salles");
 const messageAucuneSalle = document.querySelector("#aucune-salle");
 
-// Crée la carte HTML d'une salle et la renvoie.
-// Paramètre : salle = un objet du tableau "salles"
 function creerCarteSalle(salle) {
   const carte = document.createElement("article");
   carte.classList.add("carte-salle");
 
-  // --- Haut de la carte : code de la salle + badge ---
   const haut = document.createElement("div");
   haut.classList.add("carte-haut");
 
@@ -38,7 +26,6 @@ function creerCarteSalle(salle) {
   haut.appendChild(code);
   haut.appendChild(badge);
 
-  // --- Nom et description ---
   const titre = document.createElement("h3");
   titre.textContent = salle.nom;
 
@@ -46,12 +33,10 @@ function creerCarteSalle(salle) {
   description.classList.add("description");
   description.textContent = salle.description;
 
-  // --- Capacité et emplacement ---
   const infos = document.createElement("p");
   infos.classList.add("infos-salle");
   infos.textContent = salle.capacite + " places · Bâtiment " + salle.batiment + " – " + salle.etage;
 
-  // --- Liste des équipements (une étiquette par équipement) ---
   const listeTags = document.createElement("ul");
   listeTags.classList.add("liste-tags");
   for (const equipement of salle.equipements) {
@@ -61,9 +46,6 @@ function creerCarteSalle(salle) {
     listeTags.appendChild(tag);
   }
 
-  // --- Bouton Réserver ---
-  // Si la salle est en service : un lien vers le formulaire avec l'id de la salle dans l'adresse.
-  // Sinon : un bouton grisé qu'on ne peut pas cliquer.
   let bouton;
   if (salle.enService) {
     bouton = document.createElement("a");
@@ -78,7 +60,6 @@ function creerCarteSalle(salle) {
     bouton.classList.add("bouton");
   }
 
-  // On assemble la carte
   carte.appendChild(haut);
   carte.appendChild(titre);
   carte.appendChild(description);
@@ -89,10 +70,7 @@ function creerCarteSalle(salle) {
   return carte;
 }
 
-// Affiche une liste de salles dans la page et met à jour le compteur.
-// Paramètre : listeSalles = tableau de salles à afficher
 function afficherSalles(listeSalles) {
-  // On vide la zone avant d'ajouter les nouvelles cartes
   zoneSalles.textContent = "";
 
   for (const salle of listeSalles) {
@@ -100,7 +78,6 @@ function afficherSalles(listeSalles) {
     zoneSalles.appendChild(carte);
   }
 
-  // Compteur de résultats (avec le pluriel)
   const nombre = listeSalles.length;
   if (nombre === 0) {
     zoneCompteur.textContent = "Aucune salle trouvée";
@@ -114,8 +91,6 @@ function afficherSalles(listeSalles) {
   }
 }
 
-// Au chargement de la page Catalogue, on affiche toutes les salles.
-// (Sur la page d'accueil, la zone #liste-salles n'existe pas : on n'affiche rien ici.)
 if (zoneSalles !== null) {
   afficherSalles(salles);
 }
