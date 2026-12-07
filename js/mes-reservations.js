@@ -1,15 +1,6 @@
-// ==========================================================
-// mes-reservations.js – Liste, compteurs et annulation
-// Responsable : Aydan
-// Utilise : chargerReservations(), sauvegarderReservations(), formaterDate() (stockage.js)
-//           trouverSalleParId() (salles.js)
-//           lireUtilisateurConnecte() (auth.js)
-// ==========================================================
-
 const zoneListe = document.querySelector("#liste-reservations");
 const zoneAucuneReservation = document.querySelector("#aucune-reservation");
 
-// Renvoie seulement les réservations de la personne connectée
 function reservationsDeLUtilisateur() {
   const utilisateur = lireUtilisateurConnecte();
   const toutes = chargerReservations();
@@ -27,7 +18,6 @@ function reservationsDeLUtilisateur() {
   return miennes;
 }
 
-// Crée un petit bloc "valeur + étiquette", par exemple "10:00 – 12:00" / "Horaires"
 function creerInfo(valeur, etiquette) {
   const bloc = document.createElement("div");
   bloc.classList.add("info-reservation");
@@ -45,12 +35,10 @@ function creerInfo(valeur, etiquette) {
   return bloc;
 }
 
-// Crée la ligne HTML d'une réservation
 function creerLigneReservation(reservation) {
   const ligne = document.createElement("article");
   ligne.classList.add("ligne-reservation");
 
-  // On cherche le nom de la salle grâce à son identifiant
   const salle = trouverSalleParId(reservation.salleId);
   let nomSalle = reservation.salleId;
   if (salle !== null) {
@@ -64,7 +52,6 @@ function creerLigneReservation(reservation) {
   ligne.appendChild(creerInfo(reservation.participants, "Participants"));
   ligne.appendChild(creerInfo(reservation.id, "N° de réservation"));
 
-  // Statut + bouton Annuler
   const zoneActions = document.createElement("div");
   zoneActions.classList.add("statut-et-actions");
 
@@ -84,7 +71,6 @@ function creerLigneReservation(reservation) {
     boutonAnnuler.type = "button";
     boutonAnnuler.textContent = "Annuler";
     boutonAnnuler.classList.add("bouton", "bouton-danger", "bouton-petit");
-    // Au clic, on annule CETTE réservation (on donne son identifiant)
     boutonAnnuler.addEventListener("click", function () {
       annulerReservation(reservation.id);
     });
@@ -97,7 +83,6 @@ function creerLigneReservation(reservation) {
   return ligne;
 }
 
-// Met à jour les trois compteurs en haut de la page
 function mettreAJourCompteurs(listeReservations) {
   let nbConfirmees = 0;
   let nbAnnulees = 0;
@@ -115,11 +100,9 @@ function mettreAJourCompteurs(listeReservations) {
   document.querySelector("#nb-annulees").textContent = nbAnnulees;
 }
 
-// Affiche toutes les réservations de la personne connectée
 function afficherReservations() {
   const miennes = reservationsDeLUtilisateur();
 
-  // Tri par date puis par heure : "2026-12-15 10:00" se compare bien comme un texte
   miennes.sort(function (a, b) {
     const texteA = a.date + " " + a.heureDebut;
     const texteB = b.date + " " + b.heureDebut;
@@ -131,7 +114,6 @@ function afficherReservations() {
     zoneListe.appendChild(creerLigneReservation(reservation));
   }
 
-  // Message si la liste est vide
   if (miennes.length === 0) {
     zoneAucuneReservation.classList.remove("cache");
   } else {
@@ -141,8 +123,6 @@ function afficherReservations() {
   mettreAJourCompteurs(miennes);
 }
 
-// Annule une réservation : on ne la supprime pas, on change son statut en "annulee".
-// Comme reservations.js ignore les réservations annulées, le créneau redevient libre.
 function annulerReservation(idReservation) {
   const confirmation = confirm("Voulez-vous vraiment annuler la réservation " + idReservation + " ?");
   if (!confirmation) {
@@ -157,9 +137,7 @@ function annulerReservation(idReservation) {
   }
   sauvegarderReservations(toutes);
 
-  // On réaffiche la liste pour voir le changement tout de suite
   afficherReservations();
 }
 
-// ---------- Au chargement de la page ----------
 afficherReservations();
